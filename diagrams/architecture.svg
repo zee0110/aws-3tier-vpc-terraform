@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="Arial, sans-serif">
+  <rect width="900" height="620" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#232F3E">Highly-Available 3-Tier Web Architecture on AWS</text>
+  <text x="450" y="55" text-anchor="middle" font-size="12" fill="#555">VPC across 2 Availability Zones · ALB · Auto Scaling EC2 (private) · Multi-AZ RDS</text>
+
+  <!-- VPC boundary -->
+  <rect x="40" y="80" width="820" height="500" rx="10" fill="none" stroke="#2E73B8" stroke-width="2" stroke-dasharray="6"/>
+  <text x="56" y="100" font-size="12" font-weight="bold" fill="#2E73B8">VPC  10.0.0.0/16</text>
+
+  <!-- Internet / user -->
+  <rect x="380" y="0" width="140" height="0" />
+  <circle cx="450" cy="80" r="0"/>
+
+  <!-- AZ A -->
+  <rect x="70" y="120" width="360" height="430" rx="8" fill="#F7FBFF" stroke="#9CC3E6"/>
+  <text x="90" y="140" font-size="12" font-weight="bold" fill="#2E73B8">Availability Zone A</text>
+  <!-- AZ B -->
+  <rect x="470" y="120" width="360" height="430" rx="8" fill="#F7FBFF" stroke="#9CC3E6"/>
+  <text x="490" y="140" font-size="12" font-weight="bold" fill="#2E73B8">Availability Zone B</text>
+
+  <!-- Public subnet tier label -->
+  <text x="450" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#3F8624">PUBLIC SUBNETS (ALB + NAT)</text>
+
+  <!-- ALB spanning -->
+  <rect x="300" y="185" width="300" height="46" rx="8" fill="#F2E9FB" stroke="#8C4FFF"/>
+  <text x="450" y="213" text-anchor="middle" font-size="13" font-weight="bold" fill="#232F3E">Application Load Balancer</text>
+
+  <!-- NAT A / B -->
+  <rect x="90" y="185" width="90" height="46" rx="6" fill="#E6F4EA" stroke="#3F8624"/>
+  <text x="135" y="213" text-anchor="middle" font-size="10" fill="#232F3E">NAT GW</text>
+  <rect x="720" y="185" width="90" height="46" rx="6" fill="#E6F4EA" stroke="#3F8624"/>
+  <text x="765" y="213" text-anchor="middle" font-size="10" fill="#232F3E">NAT GW</text>
+
+  <!-- App tier label -->
+  <text x="450" y="285" text-anchor="middle" font-size="11" font-weight="bold" fill="#ED7100">PRIVATE SUBNETS — APP TIER (Auto Scaling Group)</text>
+
+  <!-- EC2 A -->
+  <rect x="120" y="300" width="200" height="56" rx="8" fill="#FCE8E6" stroke="#ED7100"/>
+  <text x="220" y="324" text-anchor="middle" font-size="12" font-weight="bold" fill="#232F3E">EC2 web servers</text>
+  <text x="220" y="342" text-anchor="middle" font-size="10" fill="#555">httpd · IMDSv2</text>
+  <!-- EC2 B -->
+  <rect x="580" y="300" width="200" height="56" rx="8" fill="#FCE8E6" stroke="#ED7100"/>
+  <text x="680" y="324" text-anchor="middle" font-size="12" font-weight="bold" fill="#232F3E">EC2 web servers</text>
+  <text x="680" y="342" text-anchor="middle" font-size="10" fill="#555">httpd · IMDSv2</text>
+
+  <!-- DB tier label -->
+  <text x="450" y="420" text-anchor="middle" font-size="11" font-weight="bold" fill="#2E73B8">PRIVATE SUBNETS — DATA TIER (isolated)</text>
+
+  <!-- RDS primary / standby -->
+  <rect x="120" y="435" width="200" height="56" rx="8" fill="#E8F0FB" stroke="#2E73B8"/>
+  <text x="220" y="459" text-anchor="middle" font-size="12" font-weight="bold" fill="#232F3E">RDS MySQL (primary)</text>
+  <text x="220" y="477" text-anchor="middle" font-size="10" fill="#555">encrypted</text>
+  <rect x="580" y="435" width="200" height="56" rx="8" fill="#EAEDED" stroke="#2E73B8"/>
+  <text x="680" y="459" text-anchor="middle" font-size="12" font-weight="bold" fill="#232F3E">RDS standby</text>
+  <text x="680" y="477" text-anchor="middle" font-size="10" fill="#555">Multi-AZ failover</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#555"/>
+    </marker>
+  </defs>
+  <!-- ALB to EC2 A and B -->
+  <line x1="400" y1="231" x2="240" y2="298" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="231" x2="660" y2="298" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- EC2 to RDS -->
+  <line x1="220" y1="356" x2="220" y2="433" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="680" y1="356" x2="680" y2="433" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- RDS replication -->
+  <line x1="320" y1="463" x2="578" y2="463" stroke="#2E73B8" stroke-width="1.2" stroke-dasharray="4" marker-end="url(#arrow)"/>
+  <text x="450" y="457" text-anchor="middle" font-size="9" fill="#2E73B8">sync replication</text>
+
+  <text x="450" y="600" text-anchor="middle" font-size="11" fill="#999">Tiered security groups (ALB → app → db) · auto scaling on CPU · defined in Terraform</text>
+</svg>
