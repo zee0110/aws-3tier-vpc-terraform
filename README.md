@@ -57,7 +57,7 @@ monitoring, secrets-manager-managed credentials) listed in the roadmap below.
 ## Repository structure
 
 ```
-aws2-vpc-3tier/
+aws-vpc-3tier/
 ├── README.md
 ├── terraform/
 │   ├── main.tf          # VPC, subnets, NAT, ALB, ASG, RDS, security groups
